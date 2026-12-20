@@ -23,3 +23,6 @@ Pour étudier les phases séparément, après avoir configuré JAVA_HOME et PATH
 La division utilise la division entière Java, tronquée vers zéro ; la division par zéro déclenche ArithmeticException. Les dépassements de capacité int ne font pas partie du contrat de cet exercice.
 
 S2-07 : création du job Maven Jenkins sans SCM, après réception locale. Git, Jenkinsfile, workflows et Docker seront ajoutés dans les étapes suivantes, pas maintenant.
+
+## Continuous Integration
+Jenkins checks the GitHub repository for changes and runs Maven clean verify automatically.
