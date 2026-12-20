@@ -1,0 +1,28 @@
+name: DCLIC Docker CI
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker-build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify Docker
+        run: docker version
+      - name: Build Docker image
+        run: docker build --pull --no-cache --progress=plain -t dclic-java-ci:ci .
+      - name: Test container
+        shell: bash
+        run: |
+          output="$(docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges --memory 256m --cpus 1 dclic-java-ci:ci)"
+          echo "$output"
+          test "$output" = "DCLIC CI: 7 + 5 = 12"
+          test "$(docker image inspect --format '{{.Config.User}}' dclic-java-ci:ci)" = "10001:10001"
+          echo PASS_DOCKER_SMOKE
+      - name: Inspect image
+        run: docker image ls dclic-java-ci:ci
