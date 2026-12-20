@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class CalculatorTest {
     private final Calculator calculator = new Calculator();
 
-    @Test void addsTwoNumbers() { assertEquals(13, calculator.add(7, 5)); }
+    @Test void addsTwoNumbers() { assertEquals(12, calculator.add(7, 5)); }
     @Test void subtractsTwoNumbers() { assertEquals(-2, calculator.subtract(3, 5)); }
     @Test void multipliesTwoNumbers() { assertEquals(-12, calculator.multiply(-3, 4)); }
     @Test void dividesExactly() { assertEquals(4, calculator.divide(20, 5)); }
